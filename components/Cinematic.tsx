@@ -22,7 +22,7 @@ export const CIN_CSS = `
 .cin h1 em,.cin h2 em{font-style:italic;color:var(--gold);font-weight:400}
 .cin .lead{font-size:clamp(16px,1.5vw,20px);line-height:1.65;opacity:.9;max-width:640px}
 .cin section{position:relative}
-.cin .cta{display:inline-flex;align-items:center;gap:10px;background:var(--gold);color:#1d1605;font-weight:800;padding:15px 26px;border-radius:999px;text-decoration:none;transition:transform .35s,background .35s;box-shadow:0 16px 36px rgba(201,162,75,.35)}
+.cin .cta{display:inline-flex;align-items:center;justify-content:center;min-height:52px;text-align:center;gap:10px;background:var(--gold);color:#1d1605;font-weight:800;padding:15px 26px;border-radius:999px;text-decoration:none;transition:transform .35s,background .35s;box-shadow:0 16px 36px rgba(201,162,75,.35)}
 .cin .cta:hover{transform:translateY(-3px);background:var(--gold2)}
 .cin .cta.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);box-shadow:none}
 .cin .cta.ghost:hover{background:#fff}
@@ -82,7 +82,7 @@ export const CIN_CSS = `
 .cin .pills span{border:1px solid var(--line);border-radius:999px;padding:10px 16px;font-weight:700;font-size:13px;background:rgba(255,255,255,.55);color:var(--ink)}
 .cin .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:7vh}
 .cin .step{background:#fff;color:var(--ink);border-radius:24px;padding:30px;min-height:260px;box-shadow:0 18px 44px rgba(23,37,27,.08)}
-.cin .step b{font-family:Fraunces,serif;font-size:52px;color:var(--gold);font-weight:500}
+.cin .step b{font-family:Fraunces,serif;font-size:52px;color:#9a741f;font-weight:500}
 .cin .step h3{margin:16px 0 10px;font-size:19px}
 .cin .step p{color:var(--muted);line-height:1.65;font-size:15px}
 .cin .note{margin-top:28px;color:var(--muted);font-size:14px;line-height:1.7;max-width:820px}
@@ -95,10 +95,10 @@ export const CIN_CSS = `
 .cin .final h2{max-width:15ch;margin:18px auto}
 .cin .final .lead{margin:24px auto;color:var(--muted);opacity:1}
 .cin .contactRow{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:30px}
-.cin .waFloat{position:fixed;right:18px;bottom:18px;z-index:48;background:#1faa55;color:#fff;padding:14px 20px;border-radius:999px;font-weight:800;box-shadow:0 16px 40px rgba(0,0,0,.28);text-decoration:none}
+.cin .waFloat{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:48;display:inline-flex;align-items:center;min-height:48px;background:#0f7a3c;color:#fff;padding:14px 20px;border-radius:999px;font-weight:800;box-shadow:0 16px 40px rgba(0,0,0,.28);text-decoration:none}
 .cin .formCard{background:rgba(255,250,240,.92);border:1px solid var(--line);border-radius:30px;padding:clamp(24px,4vw,44px);box-shadow:0 30px 80px rgba(23,37,27,.16);color:var(--ink);text-align:left}
 .cin .formCard label{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--moss)}
-.cin .formCard input{border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--ink)}
+.cin .formCard input{border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);font-size:16px;min-height:52px;padding:13px 16px;width:100%}
 .cin .formCard input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,162,75,.25);outline:none}
 /* keep embedded app content (Courses / ContactForm) in the same identity */
 .cin .cin-embed{font-family:Manrope,system-ui,sans-serif;color:var(--ink)}
@@ -114,6 +114,63 @@ export const CIN_CSS = `
  .cin .roundImg img{height:380px}
  .cin .card3 .ph{height:240px}
  .cin .scene{padding:11vh 20px}
+}
+
+/* ---- all-device + accessibility pass ---- */
+.cin{overflow-x:clip}
+.cin h1,.cin h2,.cin h3,.cin p,.cin li{overflow-wrap:break-word}
+.cin .scene.cream .eyebrow,.cin .scene.paper .eyebrow,.cin .final .eyebrow{color:#7a5f16}
+.cin .scene.cream h2 em,.cin .scene.paper h2 em,.cin .final h2 em,.cin .scene.cream .bigStatement em,.cin .scene.paper .bigStatement em{color:#9a741f}
+.cin a:focus-visible,.cin button:focus-visible,.cin input:focus-visible,.cin textarea:focus-visible,.cin select:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
+.cin .scene.cream a:focus-visible,.cin .scene.paper a:focus-visible,.cin .final a:focus-visible,.cin .formCard :focus-visible{outline-color:#7a5f16}
+.cin .cta:active{transform:translateY(0) scale(.98)}
+.cin .cta[disabled],.cin button[disabled]{opacity:.55;cursor:not-allowed;transform:none}
+.cin .scene,.cin .final,.cin .cin-hero{padding-inline:max(clamp(20px,6vw,84px),calc((100vw - 1440px)/2))}
+.cin .driftWrap{padding-inline:0}
+@media(min-width:641px) and (max-width:1024px){
+ .cin .cards3{grid-template-columns:1fr 1fr}
+ .cin .steps{grid-template-columns:1fr 1fr}
+ .cin .card3 .ph{height:260px}
+ .cin .step{min-height:0}
+ .cin .arch img{height:520px}
+ .cin .roundImg img{height:440px}
+}
+@media(max-width:900px){
+ .cin .cin-hero{justify-content:flex-start;padding-top:36px;padding-bottom:96px;min-height:100svh}
+ .cin .cin-hero.short{min-height:92svh}
+ .cin .cin-heroImg{width:min(46vw,230px);right:16px;top:30px;opacity:.96}
+ .cin .cin-hero .eyebrow{max-width:54%;letter-spacing:.2em;line-height:1.7}
+ .cin .cin-hero h1{font-size:clamp(42px,12.6vw,68px);margin-top:min(62vw,300px);max-width:100%}
+ .cin .cin-hero .sub{gap:20px;margin-top:24px}
+ .cin .cin-hero .sub .cta{width:100%}
+ .cin .scrollHint{bottom:26px}
+ .cin h2{font-size:clamp(34px,9.6vw,52px)}
+ .cin .bigStatement{font-size:clamp(27px,7.4vw,40px)}
+ .cin .scene{padding-block:11vh}
+ .cin .parallaxGrid .col figure{height:34vh}
+ .cin .arch img{height:min(118vw,480px)}
+ .cin .roundImg img{height:min(92vw,380px)}
+ .cin .final{padding-bottom:15vh}
+ .cin .contactRow{flex-direction:column;align-items:stretch}
+ .cin .contactRow .cta{width:100%;overflow-wrap:anywhere}
+ .cin .waFloat{padding:12px 18px;font-size:15px}
+ .cin .drift{font-size:clamp(28px,8vw,44px);gap:32px}
+}
+@media(max-width:400px){
+ .cin .cin-hero h1{font-size:clamp(38px,12.4vw,50px)}
+ .cin .eyebrow{font-size:10px;letter-spacing:.18em}
+ .cin .card3 .tx{padding:22px}
+ .cin .step{padding:24px}
+ .cin .formCard{padding:22px 18px;border-radius:24px}
+ .cin .pills span{padding:9px 13px;font-size:12px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ .cin .cin-hero{min-height:100svh;padding-top:28px;padding-bottom:64px}
+ .cin .cin-heroImg{width:min(30vw,300px);top:20px}
+ .cin .cin-hero h1{font-size:clamp(38px,7.5vw,64px);margin-top:0;max-width:62%}
+ .cin .cin-hero .eyebrow{max-width:62%}
+ .cin .scrollHint{display:none}
+ .cin .scene{padding-block:14vh}
 }
 @media(prefers-reduced-motion:reduce){
  .cin *{animation:none!important;transition:none!important}
@@ -161,10 +218,11 @@ export function useCinematic(rootRef: RefObject<HTMLElement | null>, deps: unkno
         // Pinned hero: light rises, headline recedes, image drifts up
         if (root.querySelector('.cin-hero')) {
           const noPin = !!root.querySelector('.cin-hero.no-pin');
+          const small = window.matchMedia('(max-width: 900px)').matches;
           const tl = gsap.timeline({
             scrollTrigger: noPin
               ? { trigger: '.cin-hero', start: 'top top', end: 'bottom top', scrub: 1 }
-              : { trigger: '.cin-hero', start: 'top top', end: '+=110%', scrub: 1, pin: true },
+              : { trigger: '.cin-hero', start: 'top top', end: small ? '+=65%' : '+=110%', scrub: 1, pin: true, anticipatePin: 1 },
           });
           tl.to('.cin-glow', { yPercent: -46, scale: 1.25, ease: 'none' }, 0)
             .to('.cin-hero h1', { yPercent: -16, opacity: 0.12, ease: 'none' }, 0)
@@ -172,9 +230,10 @@ export function useCinematic(rootRef: RefObject<HTMLElement | null>, deps: unkno
             .to('.cin-hero .sub, .cin-hero .scrollHint', { opacity: 0, ease: 'none' }, 0);
         }
         // Parallax imagery
+        const par = window.matchMedia('(max-width: 900px)').matches ? 4 : 7;
         gsap.utils.toArray('[data-parallax]').forEach((img: Element) => {
-          gsap.fromTo(img, { yPercent: -7 }, {
-            yPercent: 7, ease: 'none',
+          gsap.fromTo(img, { yPercent: -par }, {
+            yPercent: par, ease: 'none',
             scrollTrigger: { trigger: img.parentElement, start: 'top bottom', end: 'bottom top', scrub: 1 },
           });
         });
@@ -196,7 +255,7 @@ export function useCinematic(rootRef: RefObject<HTMLElement | null>, deps: unkno
         gsap.utils.toArray('.revealUp').forEach((el: Element, i: number) => {
           gsap.fromTo(el, { opacity: 0, y: 56, rotate: i % 2 ? 0.6 : -0.6 }, {
             opacity: 1, y: 0, rotate: 0, duration: 1.05, ease: 'power3.out',
-            scrollTrigger: { trigger: el, start: 'top 88%' },
+            scrollTrigger: { trigger: el, start: window.matchMedia('(pointer: coarse)').matches ? 'top 72%' : 'top 88%' },
           });
         });
       }, root);
@@ -241,7 +300,7 @@ export const PageHero: React.FC<{
       <p className="lead">{lead}</p>
       {cta && <a className="cta" href={cta.href}>{cta.label}</a>}
     </div>
-    <div className="scrollHint"><i /> {hint}</div>
+    <div className="scrollHint" aria-hidden="true"><i /> {hint}</div>
   </section>
 );
 
@@ -288,6 +347,7 @@ export const WhatsAppFloat: React.FC = () => (
     href="https://wa.me/918056510590?text=Hello%20ARGPS%20Nutritious%20Lifestyle%2C%20I%20would%20like%20to%20book%20a%20consultation."
     target="_blank"
     rel="noopener noreferrer"
+    aria-label="Chat with ARGPS Nutritious Lifestyle on WhatsApp"
   >
     WhatsApp us
   </a>
