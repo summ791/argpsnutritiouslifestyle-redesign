@@ -166,7 +166,8 @@ export const Onboarding: React.FC = () => {
               onChange={event => setFullName(event.target.value)}
               required
               placeholder="Your full name"
-              className="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm outline-none transition-colors focus:border-primary-500 focus:ring-1 focus:ring-primary-500"
+              autoComplete="name"
+              className="min-h-[52px] w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-base outline-none transition-colors focus:border-primary-500 focus:ring-1 focus:ring-primary-500"
             />
           </div>
 
@@ -182,15 +183,17 @@ export const Onboarding: React.FC = () => {
               onChange={event => setAge(event.target.value)}
               required
               placeholder="Your age"
-              className="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm outline-none transition-colors focus:border-primary-500 focus:ring-1 focus:ring-primary-500"
+              inputMode="numeric"
+              autoComplete="off"
+              className="min-h-[52px] w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-base outline-none transition-colors focus:border-primary-500 focus:ring-1 focus:ring-primary-500"
             />
           </div>
 
           {errorMessage && (
-            <div className="rounded-2xl bg-red-50 px-4 py-3 text-sm text-red-700">{errorMessage}</div>
+            <div role="alert" className="rounded-2xl bg-red-50 px-4 py-3 text-sm text-red-700">{errorMessage}</div>
           )}
           {successMessage && (
-            <div className="rounded-2xl bg-green-50 px-4 py-3 text-sm text-green-700">{successMessage}</div>
+            <div role="status" className="rounded-2xl bg-green-50 px-4 py-3 text-sm text-green-700">{successMessage}</div>
           )}
 
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
