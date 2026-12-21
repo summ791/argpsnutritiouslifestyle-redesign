@@ -1731,7 +1731,12 @@ const COURSES_CSS = `
 .cin-course .cin-embed input,.cin-course .cin-embed select,.cin-course .cin-embed textarea{font-size:16px;min-height:48px}
 .cin-course .cin-embed button{min-height:44px}
 .cin-course .cin-embed nav{scrollbar-width:thin;-webkit-overflow-scrolling:touch}
-.cin-course .cin-embed nav button{flex:none}
+ .cin-course .cin-embed nav button{flex:none}
+.cin-course .cin-embed img{background:#e9dfc8}
+.cin-course .cin-embed input[type="text"],.cin-course .cin-embed input[type="email"],.cin-course .cin-embed input[type="tel"],.cin-course .cin-embed input[type="password"],.cin-course .cin-embed input[type="number"],.cin-course .cin-embed textarea{-webkit-appearance:none;appearance:none;box-shadow:none}
+.cin-course .cin-embed [class*="grid"]>*{min-width:0}
+.cin-course .cin-embed table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.cin-course .cin-embed pre{max-width:100%;overflow-x:auto}
 @media(max-width:640px){
  .cin-course .cin-embed [class~="p-8"]{padding:20px!important}
  .cin-course .cin-embed [class~="p-6"]{padding:18px!important}
