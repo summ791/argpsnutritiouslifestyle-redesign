@@ -1,4 +1,7 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
+import {
+  CinematicStyles, PageHero, DriftStrip, FinalCTA, WhatsAppFloat, useCinematic,
+} from '../components/Cinematic';
 import type { User } from '@supabase/supabase-js';
 import { useLocation, useNavigate } from 'react-router-dom';
 import {
@@ -1712,7 +1715,54 @@ function DashboardProfileView({ user, profile }: { user: User; profile: AppUserP
   );
 }
 
+
+const COURSES_CSS = `
+.cin-course .cin-embed [class~="bg-primary-600"],.cin-course .cin-embed [class~="bg-primary-700"]{background:#2e5b3e!important}
+.cin-course .cin-embed [class~="hover:bg-primary-700"]:hover{background:#0b1e14!important}
+.cin-course .cin-embed [class~="from-primary-600"]{--tw-gradient-from:#12291b!important;--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to,rgba(18,41,27,0))!important}
+.cin-course .cin-embed [class~="to-primary-800"]{--tw-gradient-to:#2e5b3e!important}
+.cin-course .cin-embed [class~="text-primary-600"],.cin-course .cin-embed [class~="text-primary-700"]{color:#2e5b3e!important}
+.cin-course .cin-embed [class~="text-primary-900"],.cin-course .cin-embed [class~="text-primary-950"]{color:#17251b!important}
+.cin-course .cin-embed [class~="bg-primary-50"],.cin-course .cin-embed [class~="bg-primary-50/70"]{background:#f7f0df!important}
+.cin-course .cin-embed [class~="border-primary-100"],.cin-course .cin-embed [class~="border-primary-200"]{border-color:rgba(201,162,75,.4)!important}
+.cin-course .cin-embed input:focus{border-color:#c9a24b!important;box-shadow:0 0 0 3px rgba(201,162,75,.25)}
+`;
+
+/** Cinematic shell: pinned-feel dark opening (scrubbed, unpinned so the
+ *  course app stays quick to reach), dawn content scene, daylight CTA.
+ *  All existing course content/functionality renders unchanged inside. */
+function CoursesShell({ rootRef, children }: { rootRef: React.RefObject<HTMLDivElement | null>; children: React.ReactNode }) {
+  return (
+    <div className="cin cin-course" ref={rootRef}>
+      <CinematicStyles />
+      <style>{COURSES_CSS}</style>
+      <PageHero
+        short
+        noPin
+        eyebrow="Courses · Tamil Nadu Nutrition Course"
+        lines={[<>Practical nutrition,</>, <><em>rooted in home.</em></>]}
+        lead="Practical nutrition rooted in Tamil Nadu food. No diets, no restrictions — just understanding the food you already love."
+        image="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?q=80&w=1200&auto=format&fit=crop"
+        imageAlt="Colourful home-cooked healthy meal"
+        hint="Scroll — begin learning"
+      />
+      <section className="scene dawn" style={{ paddingTop: '9vh' }}>
+        <div className="cin-embed">{children}</div>
+      </section>
+      <DriftStrip items={['Real Tamil Nadu Food', 'Practical & Realistic', 'Science Meets Tradition']} />
+      <FinalCTA
+        eyebrow="Learn With Guidance"
+        title={<>Want a plan made <em>for you?</em></>}
+        lead="Book a personalised consultation with Rithanya Gopinathan — 100% online, by appointment only."
+      />
+      <WhatsAppFloat />
+    </div>
+  );
+}
+
 export const Courses: React.FC = () => {
+  const rootRef = useRef<HTMLDivElement>(null);
+  useCinematic(rootRef);
   const [user, setUser] = useState<User | null>(null);
   const [appUserProfile, setAppUserProfile] = useState<AppUserProfile | null | undefined>(undefined);
   const resolvedAppUserProfile = appUserProfile ?? null;
@@ -2000,44 +2050,53 @@ export const Courses: React.FC = () => {
 
   if (authLoading) {
     return (
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-16">
-        <div className="rounded-2xl border border-primary-100 bg-primary-50 p-8 text-center font-semibold text-primary-900">
-          Loading courses...
+      <CoursesShell rootRef={rootRef}>
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-16">
+          <div className="rounded-2xl border border-primary-100 bg-primary-50 p-8 text-center font-semibold text-primary-900">
+            Loading courses...
+          </div>
         </div>
-      </div>
+      </CoursesShell>
     );
   }
 
   if (user && (profileLoading || appUserProfile === undefined)) {
     return (
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-16">
-        <div className="rounded-2xl border border-primary-100 bg-primary-50 p-8 text-center font-semibold text-primary-900">
-          Loading your profile...
+      <CoursesShell rootRef={rootRef}>
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-16">
+          <div className="rounded-2xl border border-primary-100 bg-primary-50 p-8 text-center font-semibold text-primary-900">
+            Loading your profile...
+          </div>
         </div>
-      </div>
+      </CoursesShell>
     );
   }
 
   if (user && profileError) {
     return (
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-16">
-        <div className="rounded-2xl border border-red-100 bg-red-50 p-8 text-center font-semibold text-red-700">
-          {profileError}
+      <CoursesShell rootRef={rootRef}>
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-16">
+          <div className="rounded-2xl border border-red-100 bg-red-50 p-8 text-center font-semibold text-red-700">
+            {profileError}
+          </div>
         </div>
-      </div>
+      </CoursesShell>
     );
   }
 
   if (!user) {
     return (
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-16">
-        <CourseLoginCard onAuthSuccess={setUser} />
-      </div>
+      <CoursesShell rootRef={rootRef}>
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-16">
+          <CourseLoginCard onAuthSuccess={setUser} />
+        </div>
+      </CoursesShell>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#fbfbf2] px-4 py-8 sm:px-6 lg:px-8">
+    <CoursesShell rootRef={rootRef}>
+    <div className="rounded-[30px] bg-[#fffaf0] px-4 py-8 shadow-[0_30px_80px_rgba(11,30,20,0.25)] sm:px-6 lg:px-8">
       <div className="mx-auto max-w-6xl">
       <DashboardNav view={view} onView={(next) => { setView(next); window.scrollTo({ top: 0, behavior: 'smooth' }); }} />
 
@@ -2101,5 +2160,6 @@ export const Courses: React.FC = () => {
       {view.type === 'profile' && <DashboardProfileView user={user} profile={resolvedAppUserProfile} />}
       </div>
     </div>
+    </CoursesShell>
   );
 };
