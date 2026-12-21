@@ -1,4 +1,7 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import {
+  CinematicStyles, PageHero, FinalCTA, WhatsAppFloat, useCinematic,
+} from '../components/Cinematic';
 import { useNavigate } from 'react-router-dom';
 import type { User } from '@supabase/supabase-js';
 import {
@@ -11,6 +14,7 @@ import {
 } from '../services/auth';
 
 export const Onboarding: React.FC = () => {
+  const rootRef = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
   const [user, setUser] = useState<User | null>(null);
   const [profile, setProfile] = useState<AppUserProfile | null>(null);
@@ -20,6 +24,7 @@ export const Onboarding: React.FC = () => {
   const [saving, setSaving] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
   const [successMessage, setSuccessMessage] = useState('');
+  useCinematic(rootRef, [loading]);
 
   const canSubmit = useMemo(() => {
     return fullName.trim().length > 0 && Number(age) > 0;
@@ -115,20 +120,35 @@ export const Onboarding: React.FC = () => {
 
   if (loading) {
     return (
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="rounded-3xl border border-primary-100 bg-primary-50 p-8 text-center font-semibold text-primary-900">
-          Loading your onboarding experience...
-        </div>
+      <div className="cin" ref={rootRef}>
+        <CinematicStyles />
+        <section className="cin-hero short">
+          <div className="cin-glow" />
+          <p className="eyebrow">Welcome to ARGPS</p>
+          <h1><span className="line"><span>One <em>moment…</em></span></span></h1>
+          <div className="sub"><p className="lead">Loading your onboarding experience...</p></div>
+        </section>
       </div>
     );
   }
 
   return (
-    <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-      <div className="rounded-3xl border border-primary-100 bg-white p-8 shadow-xl">
+    <div className="cin" ref={rootRef}>
+      <CinematicStyles />
+      <PageHero
+        short
+        eyebrow="Welcome to ARGPS"
+        lines={[<>Complete your</>, <><em>profile.</em></>]}
+        lead="Finish onboarding to access courses and save your learning progress."
+        image="https://images.unsplash.com/photo-1493770348161-369560ae357d?q=80&w=1200&auto=format&fit=crop"
+        imageAlt="Nourishing breakfast bowl"
+        hint="Scroll — complete your profile"
+      />
+      <section className="scene dawn">
+      <div className="formCard revealUp" style={{ maxWidth: 760, marginInline: 'auto' }}>
         <div className="mb-6 text-center">
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary-600">Welcome to ARGPS</p>
-          <h1 className="mt-3 text-3xl font-semibold text-primary-900">Complete your profile</h1>
+          <h2 className="mt-3" style={{ fontSize: 'clamp(30px,4vw,44px)' }}>Complete your profile</h2>
           <p className="mt-3 text-sm leading-6 text-gray-600">
             Finish onboarding to access courses and save your learning progress.
           </p>
@@ -177,20 +197,27 @@ export const Onboarding: React.FC = () => {
             <button
               type="submit"
               disabled={saving || !canSubmit}
-              className="w-full rounded-xl bg-primary-600 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-primary-700 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+              className="cta w-full justify-center disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
             >
               {saving ? 'Saving profile...' : 'Complete Onboarding'}
             </button>
             <button
               type="button"
               onClick={() => navigate('/courses')}
-              className="w-full rounded-xl border border-gray-200 bg-white px-5 py-3 text-sm font-semibold text-gray-700 transition-colors hover:bg-gray-50 sm:w-auto"
+              className="cta ghost w-full justify-center sm:w-auto"
             >
               Back to Courses
             </button>
           </div>
         </form>
       </div>
+      </section>
+      <FinalCTA
+        eyebrow="Need Help?"
+        title={<>Questions? <em>Reach out.</em></>}
+        lead="Consultations are by appointment only, 100% online from Chennai."
+      />
+      <WhatsAppFloat />
     </div>
   );
 };
