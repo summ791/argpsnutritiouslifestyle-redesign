@@ -1726,6 +1726,20 @@ const COURSES_CSS = `
 .cin-course .cin-embed [class~="bg-primary-50"],.cin-course .cin-embed [class~="bg-primary-50/70"]{background:#f7f0df!important}
 .cin-course .cin-embed [class~="border-primary-100"],.cin-course .cin-embed [class~="border-primary-200"]{border-color:rgba(201,162,75,.4)!important}
 .cin-course .cin-embed input:focus{border-color:#c9a24b!important;box-shadow:0 0 0 3px rgba(201,162,75,.25)}
+.cin-course .cin-embed{overflow-wrap:break-word}
+.cin-course .cin-embed img{max-width:100%;height:auto}
+.cin-course .cin-embed input,.cin-course .cin-embed select,.cin-course .cin-embed textarea{font-size:16px;min-height:48px}
+.cin-course .cin-embed button{min-height:44px}
+.cin-course .cin-embed nav{scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.cin-course .cin-embed nav button{flex:none}
+@media(max-width:640px){
+ .cin-course .cin-embed [class~="p-8"]{padding:20px!important}
+ .cin-course .cin-embed [class~="p-6"]{padding:18px!important}
+ .cin-course .cin-embed h1{font-size:32px!important;line-height:1.15!important}
+ .cin-course .cin-embed [class~="text-xl"]{font-size:17px!important;line-height:1.65!important}
+ .cin-course .cin-embed [class~="rounded-[32px]"]{border-radius:24px!important}
+}
+
 `;
 
 /** Cinematic shell: pinned-feel dark opening (scrubbed, unpinned so the
