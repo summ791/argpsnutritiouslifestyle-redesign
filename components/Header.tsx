@@ -44,7 +44,7 @@ export const Header: React.FC = () => {
              <img 
                src="https://raw.githubusercontent.com/summ791/argpsapp2/main/logo.jpg" 
                alt="ARGPS Logo" 
-               className="h-10 w-10 shrink-0 rounded-full object-cover md:h-12 md:w-12 lg:h-16 lg:w-16 transition-transform duration-300 group-hover:scale-105"
+               width={64} height={64} className="h-10 w-10 shrink-0 rounded-full bg-[#12291b] object-cover md:h-12 md:w-12 lg:h-16 lg:w-16 transition-transform duration-300 group-hover:scale-105"
              />
              <div className="flex min-w-0 flex-col justify-center">
                 <span className="font-serif text-base sm:text-lg md:text-xl lg:text-2xl font-bold text-[#f7f0df] leading-none transition-all">ARGPS</span>
@@ -53,7 +53,7 @@ export const Header: React.FC = () => {
           </button>
 
           <div className="flex min-w-0 items-center gap-3 lg:gap-8">
-            <nav className="hidden items-center space-x-4 lg:flex lg:space-x-10 [@media_(hover:none)_and_(pointer:coarse)_and_(min-width:900px)_and_(max-width:1023px)]:flex">
+            <nav className="hidden items-center gap-4 lg:flex lg:gap-10">
               {visibleNavLinks.map((link) => (
                 <RouterNavLink
                   key={link.name}
@@ -69,7 +69,7 @@ export const Header: React.FC = () => {
                 </RouterNavLink>
               ))}
             </nav>
-            <div className="hidden border-l border-[#f7f0df]/20 pl-4 lg:block lg:pl-8 [@media_(hover:none)_and_(pointer:coarse)_and_(min-width:900px)_and_(max-width:1023px)]:block">
+            <div className="hidden border-l border-[#f7f0df]/20 pl-4 lg:block lg:pl-8">
                 <button 
                   onClick={() => navigate('/contact')}
                   className="min-h-[44px] bg-[#c9a24b] text-[#1d1605] px-4 lg:px-6 py-2 md:py-2.5 rounded-lg font-medium hover:bg-[#e8c97a] transition-colors shadow-sm text-xs md:text-sm tracking-wide transform hover:-translate-y-0.5 duration-200 whitespace-nowrap"
@@ -100,9 +100,9 @@ export const Header: React.FC = () => {
       {isMobileMenuOpen && (
         <nav
           id="mobile-navigation"
-          className="lg:hidden absolute left-0 right-0 top-full z-40 max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-[#c9a24b]/25 bg-[#0b1e14] shadow-lg"
+          style={{ maxHeight: 'calc(100dvh - 4rem)' }} className="lg:hidden absolute left-0 right-0 top-full z-40 max-h-[calc(100vh-4rem)] overflow-y-auto border-t border-[#c9a24b]/25 bg-[#0b1e14] shadow-lg"
         >
-          <div className="flex flex-col px-4 py-3 pb-[max(1rem,env(safe-area-inset-bottom))]">
+          <div className="flex flex-col px-4 py-3 pb-6">
             {visibleNavLinks.map((link) => (
               <RouterNavLink
                 key={link.name}
