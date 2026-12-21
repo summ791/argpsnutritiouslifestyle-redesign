@@ -12,12 +12,12 @@ import React, { useEffect, type RefObject } from 'react';
 
 export const CIN_CSS = `
 .cin{--forest:#0b1e14;--forest2:#12291b;--moss:#2e5b3e;--leaf:#7fb069;--sage:#b7c9a8;--cream:#f7f0df;--paper:#fffaf0;--gold:#c9a24b;--gold2:#e8c97a;--ink:#17251b;--muted:#5c6b5e;--line:rgba(23,37,27,.14)}
-.cin{font-family:Manrope,system-ui,sans-serif;background:var(--forest);color:var(--cream);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.cin{font-family:Manrope,system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:var(--forest);color:var(--cream);overflow-x:hidden;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 .cin *{box-sizing:border-box}
-.cin img{display:block;max-width:100%}
+.cin img{display:block;max-width:100%;background:#17301f}
 .cin ::selection{background:var(--gold);color:var(--forest)}
 .cin .eyebrow{letter-spacing:.32em;text-transform:uppercase;font-size:11px;font-weight:800;color:var(--gold)}
-.cin h1,.cin h2{font-family:Fraunces,serif;font-weight:500;line-height:.98;letter-spacing:-.015em;margin:0}
+.cin h1,.cin h2{font-family:Fraunces,Georgia,'Times New Roman',serif;font-weight:500;line-height:.98;letter-spacing:-.015em;margin:0}
 .cin h2{font-size:clamp(40px,6vw,84px)}
 .cin h1 em,.cin h2 em{font-style:italic;color:var(--gold);font-weight:400}
 .cin .lead{font-size:clamp(16px,1.5vw,20px);line-height:1.65;opacity:.9;max-width:640px}
@@ -26,16 +26,18 @@ export const CIN_CSS = `
 .cin .cta:hover{transform:translateY(-3px);background:var(--gold2)}
 .cin .cta.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);box-shadow:none}
 .cin .cta.ghost:hover{background:#fff}
-.cin .revealUp{opacity:0;transform:translateY(46px)}
+/* Hidden only when JS animation is confirmed running (.js-anim added by
+   useCinematic) — if GSAP/CDN fails, content is simply visible. */
+.cin.js-anim .revealUp{opacity:0;transform:translateY(46px)}
 /* ---- pinned cinematic hero ---- */
-.cin .cin-hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:120px clamp(20px,6vw,84px) 80px;overflow:hidden;background:radial-gradient(900px 520px at 72% 88%,rgba(201,162,75,.34),transparent 62%),linear-gradient(180deg,#07150d,var(--forest) 55%,#17301f)}
-.cin .cin-hero.short{min-height:82svh}
+.cin .cin-hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:120px clamp(20px,6vw,84px) 80px;overflow:hidden;background:radial-gradient(900px 520px at 72% 88%,rgba(201,162,75,.34),transparent 62%),linear-gradient(180deg,#07150d,var(--forest) 55%,#17301f)}
+.cin .cin-hero.short{min-height:82vh;min-height:82svh}
 .cin .cin-glow{position:absolute;left:50%;bottom:-34vw;width:68vw;height:68vw;max-width:900px;max-height:900px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,rgba(232,201,122,.95),rgba(201,162,75,.42) 34%,rgba(127,176,105,.14) 58%,transparent 72%);filter:blur(6px);pointer-events:none}
 .cin .cin-hero h1{font-size:clamp(50px,8.6vw,124px);max-width:12ch;position:relative;z-index:2}
 .cin .cin-hero h1 .line{display:block;overflow:hidden}
 .cin .cin-hero h1 .line>span{display:inline-block}
 .cin .cin-hero .sub{margin-top:30px;position:relative;z-index:2;display:flex;gap:28px;align-items:center;flex-wrap:wrap}
-.cin .cin-heroImg{position:absolute;right:clamp(16px,5vw,72px);bottom:8vh;width:min(32vw,440px);aspect-ratio:4/5;object-fit:cover;border-radius:220px 220px 24px 24px;z-index:1;box-shadow:0 40px 90px rgba(0,0,0,.5)}
+.cin .cin-heroImg{position:absolute;right:clamp(16px,5vw,72px);bottom:8vh;width:min(32vw,440px);height:min(40vw,550px);aspect-ratio:4/5;object-fit:cover;border-radius:220px 220px 24px 24px;z-index:1;box-shadow:0 40px 90px rgba(0,0,0,.5)}
 .cin .scrollHint{position:absolute;left:clamp(20px,6vw,84px);bottom:34px;z-index:3;font-size:11px;letter-spacing:.3em;text-transform:uppercase;opacity:.75;display:flex;gap:12px;align-items:center}
 .cin .scrollHint i{width:52px;height:1px;background:var(--gold);display:block;animation:cinPulse 2s infinite}
 @keyframes cinPulse{50%{transform:scaleX(.45);opacity:.4}}
@@ -48,7 +50,7 @@ export const CIN_CSS = `
 .cin .scene .lead.muted{color:var(--muted);opacity:1}
 .cin .sceneHead{max-width:900px}
 .cin .sceneHead h2{margin-top:16px}
-.cin .bigStatement{font-family:Fraunces,serif;font-size:clamp(30px,4.4vw,60px);line-height:1.18;font-weight:500;max-width:20ch}
+.cin .bigStatement{font-family:Fraunces,Georgia,serif;font-size:clamp(30px,4.4vw,60px);line-height:1.18;font-weight:500;max-width:20ch}
 .cin .bigStatement em{font-style:italic;color:var(--gold)}
 .cin .parallaxGrid{display:grid;grid-template-columns:1.25fr .75fr;gap:22px;margin-top:7vh}
 .cin .parallaxGrid figure{overflow:hidden;border-radius:28px;margin:0}
@@ -57,7 +59,7 @@ export const CIN_CSS = `
 .cin .parallaxGrid .col{display:grid;gap:22px}
 .cin .parallaxGrid .col figure{height:calc(35vh - 11px)}
 .cin .driftWrap{overflow:hidden;padding:6vh 0;background:var(--forest);color:var(--cream)}
-.cin .drift{display:flex;gap:48px;white-space:nowrap;font-family:Fraunces,serif;font-size:clamp(34px,5vw,68px);font-weight:500;width:max-content;will-change:transform}
+.cin .drift{display:flex;gap:48px;white-space:nowrap;font-family:Fraunces,Georgia,serif;font-size:clamp(34px,5vw,68px);font-weight:500;width:max-content;will-change:transform}
 .cin .drift em{font-style:italic;color:var(--gold)}
 .cin .cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:8vh}
 .cin .card3{border-radius:28px;overflow:hidden;background:#fff;color:var(--ink);box-shadow:0 24px 60px rgba(23,37,27,.10)}
@@ -65,7 +67,7 @@ export const CIN_CSS = `
 .cin .card3 img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
 .cin .card3:hover img{transform:scale(1.07)}
 .cin .card3 .tx{padding:28px}
-.cin .card3 h3{font-family:Fraunces,serif;font-size:29px;font-weight:550;margin:8px 0 10px}
+.cin .card3 h3{font-family:Fraunces,Georgia,serif;font-size:29px;font-weight:550;margin:8px 0 10px}
 .cin .card3 p{color:var(--muted);line-height:1.65}
 .cin .card3 ul{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:12px}
 .cin .card3 li{display:flex;gap:10px;align-items:flex-start;color:var(--muted);font-weight:600;line-height:1.5}
@@ -77,12 +79,12 @@ export const CIN_CSS = `
 .cin .arch img{width:100%;height:620px;object-fit:cover;object-position:top;transform:scale(1.12)}
 .cin .roundImg{border-radius:28px;overflow:hidden;box-shadow:0 30px 70px rgba(23,37,27,.18)}
 .cin .roundImg img{width:100%;height:560px;object-fit:cover;transform:scale(1.15)}
-.cin blockquote.big{font-family:Fraunces,serif;font-size:clamp(27px,3.3vw,44px);line-height:1.22;margin:28px 0;font-weight:500}
+.cin blockquote.big{font-family:Fraunces,Georgia,serif;font-size:clamp(27px,3.3vw,44px);line-height:1.22;margin:28px 0;font-weight:500}
 .cin .pills{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0}
 .cin .pills span{border:1px solid var(--line);border-radius:999px;padding:10px 16px;font-weight:700;font-size:13px;background:rgba(255,255,255,.55);color:var(--ink)}
 .cin .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:7vh}
 .cin .step{background:#fff;color:var(--ink);border-radius:24px;padding:30px;min-height:260px;box-shadow:0 18px 44px rgba(23,37,27,.08)}
-.cin .step b{font-family:Fraunces,serif;font-size:52px;color:#9a741f;font-weight:500}
+.cin .step b{font-family:Fraunces,Georgia,serif;font-size:52px;color:#9a741f;font-weight:500}
 .cin .step h3{margin:16px 0 10px;font-size:19px}
 .cin .step p{color:var(--muted);line-height:1.65;font-size:15px}
 .cin .note{margin-top:28px;color:var(--muted);font-size:14px;line-height:1.7;max-width:820px}
@@ -95,14 +97,14 @@ export const CIN_CSS = `
 .cin .final h2{max-width:15ch;margin:18px auto}
 .cin .final .lead{margin:24px auto;color:var(--muted);opacity:1}
 .cin .contactRow{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:30px}
-.cin .waFloat{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:48;display:inline-flex;align-items:center;min-height:48px;background:#0f7a3c;color:#fff;padding:14px 20px;border-radius:999px;font-weight:800;box-shadow:0 16px 40px rgba(0,0,0,.28);text-decoration:none}
+.cin .waFloat{position:fixed;right:14px;bottom:14px;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));transform:translateZ(0);-webkit-transform:translateZ(0);z-index:48;display:inline-flex;align-items:center;min-height:48px;background:#0f7a3c;color:#fff;padding:14px 20px;border-radius:999px;font-weight:800;box-shadow:0 16px 40px rgba(0,0,0,.28);text-decoration:none}
 .cin .formCard{background:rgba(255,250,240,.92);border:1px solid var(--line);border-radius:30px;padding:clamp(24px,4vw,44px);box-shadow:0 30px 80px rgba(23,37,27,.16);color:var(--ink);text-align:left}
 .cin .formCard label{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--moss)}
-.cin .formCard input{border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);font-size:16px;min-height:52px;padding:13px 16px;width:100%}
+.cin .formCard input{-webkit-appearance:none;appearance:none;box-shadow:none;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);font-size:16px;min-height:52px;padding:13px 16px;width:100%}
 .cin .formCard input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,162,75,.25);outline:none}
 /* keep embedded app content (Courses / ContactForm) in the same identity */
-.cin .cin-embed{font-family:Manrope,system-ui,sans-serif;color:var(--ink)}
-.cin .cin-embed h1,.cin .cin-embed h2,.cin .cin-embed h3{font-family:Fraunces,serif}
+.cin .cin-embed{font-family:Manrope,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--ink)}
+.cin .cin-embed h1,.cin .cin-embed h2,.cin .cin-embed h3{font-family:Fraunces,Georgia,serif}
 @media(max-width:900px){
  .cin .cin-hero{justify-content:flex-end;padding-bottom:110px}
  .cin .cin-heroImg{width:60vw;right:18px;bottom:auto;top:96px;opacity:.94}
@@ -117,7 +119,7 @@ export const CIN_CSS = `
 }
 
 /* ---- all-device + accessibility pass ---- */
-.cin{overflow-x:clip}
+.cin{overflow-x:hidden;overflow-x:clip}
 .cin h1,.cin h2,.cin h3,.cin p,.cin li{overflow-wrap:break-word}
 .cin .scene.cream .eyebrow,.cin .scene.paper .eyebrow,.cin .final .eyebrow{color:#7a5f16}
 .cin .scene.cream h2 em,.cin .scene.paper h2 em,.cin .final h2 em,.cin .scene.cream .bigStatement em,.cin .scene.paper .bigStatement em{color:#9a741f}
@@ -125,7 +127,7 @@ export const CIN_CSS = `
 .cin .scene.cream a:focus-visible,.cin .scene.paper a:focus-visible,.cin .final a:focus-visible,.cin .formCard :focus-visible{outline-color:#7a5f16}
 .cin .cta:active{transform:translateY(0) scale(.98)}
 .cin .cta[disabled],.cin button[disabled]{opacity:.55;cursor:not-allowed;transform:none}
-.cin .scene,.cin .final,.cin .cin-hero{padding-inline:max(clamp(20px,6vw,84px),calc((100vw - 1440px)/2))}
+.cin .scene,.cin .final,.cin .cin-hero{padding-left:clamp(20px,6vw,84px);padding-right:clamp(20px,6vw,84px);padding-inline:max(clamp(20px,6vw,84px),calc((100vw - 1440px)/2))}
 .cin .driftWrap{padding-inline:0}
 @media(min-width:641px) and (max-width:1024px){
  .cin .cards3{grid-template-columns:1fr 1fr}
@@ -136,9 +138,9 @@ export const CIN_CSS = `
  .cin .roundImg img{height:440px}
 }
 @media(max-width:900px){
- .cin .cin-hero{justify-content:flex-start;padding-top:36px;padding-bottom:96px;min-height:100svh}
- .cin .cin-hero.short{min-height:92svh}
- .cin .cin-heroImg{width:min(46vw,230px);right:16px;top:30px;opacity:.96}
+ .cin .cin-hero{justify-content:flex-start;padding-top:36px;padding-bottom:96px;min-height:100vh;min-height:100svh}
+ .cin .cin-hero.short{min-height:92vh;min-height:92svh}
+ .cin .cin-heroImg{width:min(46vw,230px);height:min(57.5vw,288px);right:16px;top:30px;opacity:.96}
  .cin .cin-hero .eyebrow{max-width:54%;letter-spacing:.2em;line-height:1.7}
  .cin .cin-hero h1{font-size:clamp(42px,12.6vw,68px);margin-top:min(62vw,300px);max-width:100%}
  .cin .cin-hero .sub{gap:20px;margin-top:24px}
@@ -165,8 +167,8 @@ export const CIN_CSS = `
  .cin .pills span{padding:9px 13px;font-size:12px}
 }
 @media(max-height:500px) and (orientation:landscape){
- .cin .cin-hero{min-height:100svh;padding-top:28px;padding-bottom:64px}
- .cin .cin-heroImg{width:min(30vw,300px);top:20px}
+ .cin .cin-hero{min-height:100vh;min-height:100svh;padding-top:28px;padding-bottom:64px}
+ .cin .cin-heroImg{width:min(30vw,300px);height:min(37.5vw,375px);top:20px}
  .cin .cin-hero h1{font-size:clamp(38px,7.5vw,64px);margin-top:0;max-width:62%}
  .cin .cin-hero .eyebrow{max-width:62%}
  .cin .scrollHint{display:none}
@@ -191,9 +193,21 @@ export function useCinematic(rootRef: RefObject<HTMLElement | null>, deps: unkno
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let ctx: { revert: () => void } | undefined;
 
+    const revealAll = () => {
+      root.classList.remove('js-anim');
+      root.querySelectorAll('.revealUp').forEach((el) => {
+        (el as HTMLElement).style.opacity = '1';
+        (el as HTMLElement).style.transform = 'none';
+      });
+    };
     if (!reduced && w.gsap && w.ScrollTrigger) {
+     try {
+      root.classList.add('js-anim');
       const gsap = w.gsap;
       gsap.registerPlugin(w.ScrollTrigger);
+      // Mobile URL bars resize the viewport while scrolling; ignoring those
+      // resizes stops pinned scenes jumping in Chrome/Firefox/Safari mobile.
+      w.ScrollTrigger.config({ ignoreMobileResize: true });
 
       if (w.Lenis && window.matchMedia('(pointer:fine)').matches) {
         const lenis = new w.Lenis({ duration: 1.15, smoothWheel: true });
@@ -262,12 +276,29 @@ export function useCinematic(rootRef: RefObject<HTMLElement | null>, deps: unkno
 
       const refresh = () => w.ScrollTrigger.refresh();
       window.addEventListener('load', refresh);
-      cleanups.push(() => window.removeEventListener('load', refresh));
-    } else {
-      root.querySelectorAll('.revealUp').forEach((el) => {
-        (el as HTMLElement).style.opacity = '1';
-        (el as HTMLElement).style.transform = 'none';
+      window.addEventListener('orientationchange', refresh);
+      if (document.fonts?.ready) document.fonts.ready.then(refresh).catch(() => undefined);
+      cleanups.push(() => {
+        window.removeEventListener('load', refresh);
+        window.removeEventListener('orientationchange', refresh);
       });
+      // Watchdog: anything on screen still invisible after 4s (CDN hiccup,
+      // trigger misfire on an odd browser) is forced visible.
+      const watchdog = window.setTimeout(() => {
+        root.querySelectorAll('.revealUp').forEach((el) => {
+          const r = (el as HTMLElement).getBoundingClientRect();
+          if (r.top < window.innerHeight && getComputedStyle(el).opacity === '0') {
+            (el as HTMLElement).style.opacity = '1';
+            (el as HTMLElement).style.transform = 'none';
+          }
+        });
+      }, 4000);
+      cleanups.push(() => window.clearTimeout(watchdog));
+     } catch {
+      revealAll();
+     }
+    } else {
+      revealAll();
     }
     return () => { ctx?.revert(); cleanups.forEach((fn) => fn()); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
