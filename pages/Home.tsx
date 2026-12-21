@@ -19,7 +19,7 @@ const CSS = `
 .ah ::selection{background:var(--gold);color:var(--forest)}
 .ah .eyebrow{letter-spacing:.32em;text-transform:uppercase;font-size:11px;font-weight:800;color:var(--gold)}
 .ah h1,.ah h2{font-family:Fraunces,serif;font-weight:500;line-height:.98;letter-spacing:-.015em}
-.ah h2{font-size:clamp(42px,6.4vw,88px)}h2 em,h1 em{font-style:italic;color:var(--gold);font-weight:400}
+.ah h2{font-size:clamp(42px,6.4vw,88px)}.ah h2 em,.ah h1 em{font-style:italic;color:var(--gold);font-weight:400}
 .ah .lead{font-size:clamp(16px,1.5vw,20px);line-height:1.65;opacity:.88;max-width:620px}
 .ah section{position:relative}
 /* SCENE 1 */
@@ -102,7 +102,65 @@ const CSS = `
  .ah .human .portrait img{height:500px}.frow{grid-template-columns:1fr}
  .ah .card3 .ph{height:260px}
 }
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.revealUp{opacity:1;transform:none}}
+.ah .cta{display:inline-flex;align-items:center;justify-content:center;min-height:52px;text-align:center;gap:10px;background:var(--gold);color:#1d1605;font-weight:800;padding:15px 26px;border-radius:999px;text-decoration:none;transition:transform .35s,background .35s;box-shadow:0 16px 36px rgba(201,162,75,.35);border:0}
+.ah .cta:hover{transform:translateY(-3px);background:var(--gold2)}
+.ah .cta:active{transform:scale(.98)}
+.ah .cta.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.ah .cta.ghost:hover{background:#fff}
+.ah{overflow-x:clip}
+.ah h1,.ah h2,.ah h3,.ah p,.ah li{overflow-wrap:break-word}
+.ah .journey .eyebrow,.ah .services .eyebrow,.ah .human .eyebrow,.ah .exp .eyebrow,.ah .final .eyebrow{color:#7a5f16}
+.ah .journey h2 em,.ah .services h2 em,.ah .human h2 em,.ah .exp h2 em,.ah .final h2 em{color:#9a741f}
+.ah .step b{color:#9a741f}
+.ah a:focus-visible,.ah button:focus-visible,.ah input:focus-visible,.ah textarea:focus-visible,.ah .svc:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
+.ah .journey :focus-visible,.ah .services :focus-visible,.ah .human :focus-visible,.ah .exp :focus-visible,.ah .final :focus-visible{outline-color:#7a5f16}
+.ah .waFloat{display:inline-flex;align-items:center;min-height:48px;background:#0f7a3c;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom))}
+.ah input,.ah textarea{font-size:16px;min-height:52px}
+.ah .toggles button{min-height:48px}
+.ah .toggles button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#1d1605}
+.ah section{padding-inline:max(clamp(20px,6vw,84px),calc((100vw - 1440px)/2))}
+@media(min-width:641px) and (max-width:1024px){
+ .ah .cards3{grid-template-columns:1fr 1fr}
+ .ah .steps{grid-template-columns:1fr 1fr}
+ .ah .step{min-height:0}
+ .ah .human .portrait img{height:520px}
+}
+@media(max-width:900px){
+ .ah .hero{justify-content:flex-start;padding-top:36px;padding-bottom:96px}
+ .ah .heroImg{width:min(46vw,230px);right:16px;top:30px;opacity:.96}
+ .ah .hero .eyebrow{max-width:54%;letter-spacing:.2em;line-height:1.7}
+ .ah .hero h1{font-size:clamp(42px,12.6vw,68px);margin-top:min(62vw,300px);max-width:100%}
+ .ah .hero .sub{gap:20px;margin-top:24px}
+ .ah .hero .sub .cta,.ah .plate .cta,.ah .human .cta{width:100%}
+ .ah h2{font-size:clamp(34px,9.6vw,52px)}
+ .ah .reveal,.ah .journey,.ah .plate,.ah .services,.ah .human,.ah .exp{padding-block:11vh}
+ .ah .revealGrid .col figure{height:34vh}
+ .ah .human .portrait img{height:min(118vw,480px)}
+ .ah .svc{grid-template-columns:36px 1fr 44px;gap:14px;padding:26px 2px}
+ .ah .svc:hover,.ah .svc.open{padding-inline:10px}
+ .ah .svc h3{font-size:clamp(26px,7vw,34px)}
+ .ah .final{padding-bottom:15vh}
+ .ah .contactRow{flex-direction:column;align-items:stretch}
+ .ah .contactRow .cta{width:100%;overflow-wrap:anywhere}
+ .ah .waFloat{padding:12px 18px;font-size:15px}
+ .ah .plateVisual{width:min(420px,88vw)}
+}
+@media(max-width:400px){
+ .ah .hero h1{font-size:clamp(38px,12.4vw,50px)}
+ .ah .eyebrow{font-size:10px;letter-spacing:.18em}
+ .ah .card3 .tx{padding:22px}
+ .ah .step{padding:24px}
+ .ah form{padding:22px 18px;border-radius:24px}
+ .ah .toggles button{flex:1 1 44%;padding:13px 12px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ .ah .hero{padding-top:28px;padding-bottom:64px}
+ .ah .heroImg{width:min(30vw,300px);top:20px}
+ .ah .hero h1{font-size:clamp(38px,7.5vw,64px);margin-top:0;max-width:62%}
+ .ah .hero .eyebrow{max-width:62%}
+ .ah .scrollHint{display:none}
+}
+@media(prefers-reduced-motion:reduce){.ah *{animation:none!important;transition:none!important}.ah .revealUp{opacity:1;transform:none}}
 `;
 
 const MARKUP = `<!-- SCENE 1 · Cinematic opening: first light rises through the headline -->
@@ -113,7 +171,7 @@ const MARKUP = `<!-- SCENE 1 · Cinematic opening: first light rises through the
  <h1 id="heroTitle"><span class="line"><span>Your Health.</span></span><span class="line"><span>Your <em>Lifestyle.</em></span></span><span class="line"><span>Your Transformation.</span></span></h1>
  <div class="sub"><p class="lead">Achieve your health goals with personalized nutrition guidance and practical tips for a balanced lifestyle.</p>
  <a class="cta" href="#contact">Start your journey ↓</a></div>
- <div class="scrollHint"><i></i> Scroll — the light rises</div>
+ <div class="scrollHint" aria-hidden="true"><i></i> Scroll — the light rises</div>
 </section>
 
 <!-- SCENE 2 · Nutrition reveal: dark opens into warm natural colour -->
@@ -148,10 +206,10 @@ const MARKUP = `<!-- SCENE 1 · Cinematic opening: first light rises through the
  <h2 class="revealUp" style="margin:16px 0">What is on <em>your plate?</em></h2>
  <p class="lead revealUp">Tap each food group you usually include. A balanced plate is a starting point for a conversation — your needs, preferences and goals decide the rest.</p>
  <div class="toggles" id="toggles">
-  <button data-k="veg">🥦 Vegetables &amp; fruit</button><button data-k="pro">🥚 Protein</button>
-  <button data-k="grain">🌾 Whole grains</button><button data-k="fat">🥜 Healthy fats</button>
+  <button type="button" aria-pressed="false" data-k="veg">🥦 Vegetables &amp; fruit</button><button type="button" aria-pressed="false" data-k="pro">🥚 Protein</button>
+  <button type="button" aria-pressed="false" data-k="grain">🌾 Whole grains</button><button type="button" aria-pressed="false" data-k="fat">🥜 Healthy fats</button>
  </div>
- <p id="plateMsg">Nothing selected yet — tap a food group to begin.</p>
+ <p id="plateMsg" aria-live="polite">Nothing selected yet — tap a food group to begin.</p>
  <a class="cta" href="#contact" style="margin-top:18px">Discuss my plate →</a></div>
 </section>
 
@@ -160,11 +218,11 @@ const MARKUP = `<!-- SCENE 1 · Cinematic opening: first light rises through the
  <p class="eyebrow revealUp">03 · Personalised Guidance</p>
  <h2 class="revealUp" style="margin:16px 0 8vh">Deep dive <em>into wellness.</em></h2>
  <div id="svcList">
-  <div class="svc revealUp" tabindex="0"><span class="num">01</span><h3>Personalized Nutrition</h3><p>Customized meal plans based on your health profile, preferences, and goals.</p><span class="plus">+</span></div>
+  <div class="svc revealUp" tabindex="0" role="button" aria-expanded="false"><span class="num">01</span><h3>Personalized Nutrition</h3><p>Customized meal plans based on your health profile, preferences, and goals.</p><span class="plus">+</span></div>
   <div class="svcDetail"><div>Initial assessment and analysis · Personalized recommendations · Follow-up consultations. Tailored nutrition strategies designed specifically for your body and lifestyle needs.</div></div>
-  <div class="svc revealUp" tabindex="0"><span class="num">02</span><h3>Weight Management</h3><p>Sustainable strategies for achieving and maintaining your ideal weight.</p><span class="plus">+</span></div>
+  <div class="svc revealUp" tabindex="0" role="button" aria-expanded="false"><span class="num">02</span><h3>Weight Management</h3><p>Sustainable strategies for achieving and maintaining your ideal weight.</p><span class="plus">+</span></div>
   <div class="svcDetail"><div>Customized weight loss/gain plans · Metabolic assessment · Behavioral strategies — built on sustainable habits, not extreme diets or quick fixes.</div></div>
-  <div class="svc revealUp" tabindex="0"><span class="num">03</span><h3>Health Conditions</h3><p>Specialized nutrition plans for managing health conditions and improving wellness.</p><span class="plus">+</span></div>
+  <div class="svc revealUp" tabindex="0" role="button" aria-expanded="false"><span class="num">03</span><h3>Health Conditions</h3><p>Specialized nutrition plans for managing health conditions and improving wellness.</p><span class="plus">+</span></div>
   <div class="svcDetail"><div>Diabetes management · Heart health · Digestive wellness, guided by research-backed nutrition advice to help you make informed choices about your diet.</div></div>
  </div>
 </section>
@@ -207,12 +265,12 @@ const MARKUP = `<!-- SCENE 1 · Cinematic opening: first light rises through the
   <p class="note" style="text-align:center">This opens WhatsApp with your message ready to send. Nothing is submitted to a server.</p>
  </form>
  <div class="contactRow">
-  <a class="cta ghost" href="https://wa.me/918056510590" target="_blank" rel="noopener">WhatsApp +91 80565 10590</a>
+  <a class="cta ghost" href="https://wa.me/918056510590" target="_blank" rel="noopener" aria-label="Chat with ARGPS Nutritious Lifestyle on WhatsApp">WhatsApp +91 80565 10590</a>
   <a class="cta ghost" href="mailto:argpsnutritiouslifestyle25@gmail.com">argpsnutritiouslifestyle25@gmail.com</a>
  </div>
 </section>
 
-<a class="waFloat" href="https://wa.me/918056510590?text=Hello%20ARGPS%20Nutritious%20Lifestyle%2C%20I%20would%20like%20to%20book%20a%20consultation." target="_blank" rel="noopener">WhatsApp us</a>`;
+<a class="waFloat" href="https://wa.me/918056510590?text=Hello%20ARGPS%20Nutritious%20Lifestyle%2C%20I%20would%20like%20to%20book%20a%20consultation." target="_blank" rel="noopener" aria-label="Chat with ARGPS Nutritious Lifestyle on WhatsApp">WhatsApp us</a>`;
 
 export const Home: React.FC = () => {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -230,7 +288,7 @@ export const Home: React.FC = () => {
     root.querySelectorAll('.svc').forEach((s) => {
       const d = s.nextElementSibling as HTMLElement | null;
       const toggle = () => {
-        const open = s.classList.toggle('open');
+        const open = s.classList.toggle('open'); s.setAttribute('aria-expanded', String(open));
         if (d) d.style.maxHeight = open ? d.scrollHeight + 'px' : '0';
       };
       on(s, 'click', toggle);
@@ -254,7 +312,7 @@ export const Home: React.FC = () => {
       on(b, 'click', () => {
         const k = (b as HTMLElement).dataset.k || '';
         if (picked.has(k)) picked.delete(k); else picked.add(k);
-        b.classList.toggle('on');
+        b.classList.toggle('on'); b.setAttribute('aria-pressed', String(picked.has(k)));
         const order = ['veg', 'pro', 'grain', 'fat'];
         const shares = [40, 25, 25, 10];
         let acc = 0; const stops: number[] = [];
@@ -308,18 +366,19 @@ export const Home: React.FC = () => {
         gsap.from('.hero h1 .line span', { yPercent: 115, duration: 1.25, stagger: 0.14, ease: 'power4.out', delay: 0.15 });
         gsap.from('.hero .sub,.hero .eyebrow', { opacity: 0, y: 26, duration: 1, stagger: 0.15, delay: 0.7, ease: 'power3.out' });
         gsap.from('#heroImg', { clipPath: 'inset(100% 0 0 0)', duration: 1.5, ease: 'power4.out', delay: 0.35 });
-        const tl = gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: '+=110%', scrub: 1, pin: true } });
+        const tl = gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: window.matchMedia('(max-width: 900px)').matches ? '+=65%' : '+=110%', scrub: 1, pin: true, anticipatePin: 1 } });
         tl.to('#glow', { yPercent: -46, scale: 1.25, ease: 'none' }, 0)
           .to('#heroTitle', { yPercent: -16, opacity: 0.12, ease: 'none' }, 0)
           .to('#heroImg', { yPercent: -12, scale: 1.06, ease: 'none' }, 0)
           .to('.hero .sub,.scrollHint', { opacity: 0, ease: 'none' }, 0);
+        const par = window.matchMedia('(max-width: 900px)').matches ? 4 : 7;
         gsap.utils.toArray('[data-parallax]').forEach((img: Element) => {
-          gsap.fromTo(img, { yPercent: -7 }, { yPercent: 7, ease: 'none',
+          gsap.fromTo(img, { yPercent: -par }, { yPercent: par, ease: 'none',
             scrollTrigger: { trigger: img.parentElement, start: 'top bottom', end: 'bottom top', scrub: 1 } });
         });
         gsap.utils.toArray('.revealUp').forEach((el: Element) => {
           gsap.to(el, { opacity: 1, y: 0, duration: 1.05, ease: 'power3.out',
-            scrollTrigger: { trigger: el, start: 'top 86%' } });
+            scrollTrigger: { trigger: el, start: window.matchMedia('(pointer: coarse)').matches ? 'top 72%' : 'top 86%' } });
         });
       }, root);
     } else {
