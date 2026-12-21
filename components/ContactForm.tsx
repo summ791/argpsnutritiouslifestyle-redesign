@@ -119,7 +119,7 @@ export const ContactForm: React.FC = () => {
                 href="https://www.instagram.com/argps_nutritious_lifestyle?igsh=MWN6bzM1aXppNTFuNw==" 
                 target="_blank" 
                 rel="noopener noreferrer" 
-                className="w-10 h-10 border border-white/30 rounded-full flex items-center justify-center hover:bg-white/10 transition-colors"
+                className="w-11 h-11 border border-white/30 rounded-full flex items-center justify-center hover:bg-white/10 transition-colors"
                 aria-label="Instagram"
               >
                   <Instagram size={20} />
@@ -128,7 +128,7 @@ export const ContactForm: React.FC = () => {
                 href="https://www.facebook.com/share/1NwZcFCtLQ/" 
                 target="_blank" 
                 rel="noopener noreferrer" 
-                className="w-10 h-10 border border-white/30 rounded-full flex items-center justify-center hover:bg-white/10 transition-colors"
+                className="w-11 h-11 border border-white/30 rounded-full flex items-center justify-center hover:bg-white/10 transition-colors"
                 aria-label="Facebook"
               >
                   <Facebook size={20} />
@@ -149,6 +149,7 @@ export const ContactForm: React.FC = () => {
                 required
                 className="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-primary-500 focus:ring-1 focus:ring-primary-500 outline-none transition-all bg-white text-base"
                 placeholder="Your name"
+                autoComplete="name"
                 />
             </div>
 
@@ -161,8 +162,10 @@ export const ContactForm: React.FC = () => {
                 required
                 className={`w-full px-4 py-3 rounded-lg border ${errors.email ? 'border-red-500 ring-1 ring-red-500' : 'border-gray-200'} focus:border-primary-500 focus:ring-1 focus:ring-primary-500 outline-none transition-all bg-white text-base`}
                 placeholder="your.email@example.com"
+                autoComplete="email"
+                inputMode="email"
               />
-              {errors.email && <p className="text-red-500 text-xs mt-1 font-medium">{errors.email}</p>}
+              {errors.email && <p role="alert" className="text-red-600 text-sm mt-1 font-medium">{errors.email}</p>}
             </div>
 
             <div>
@@ -174,8 +177,10 @@ export const ContactForm: React.FC = () => {
                 required
                 className={`w-full px-4 py-3 rounded-lg border ${errors.phone ? 'border-red-500 ring-1 ring-red-500' : 'border-gray-200'} focus:border-primary-500 focus:ring-1 focus:ring-primary-500 outline-none transition-all bg-white text-base`}
                 placeholder="9876543210"
+                autoComplete="tel"
+                inputMode="numeric"
                 />
-                {errors.phone && <p className="text-red-500 text-xs mt-1 font-medium">{errors.phone}</p>}
+                {errors.phone && <p role="alert" className="text-red-600 text-sm mt-1 font-medium">{errors.phone}</p>}
             </div>
 
             <div>
@@ -193,7 +198,7 @@ export const ContactForm: React.FC = () => {
             <button 
               type="submit"
               disabled={isSending}
-              className="w-full font-bold py-3.5 rounded-lg transition-all shadow-sm hover:shadow-md mt-2 disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center gap-2 bg-[#0d9488] text-white hover:bg-primary-800"
+              className="min-h-[54px] w-full font-bold py-3.5 rounded-lg transition-all shadow-sm hover:shadow-md mt-2 disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center gap-2 bg-[#0d9488] text-white hover:bg-primary-800"
             >
               {isSending ? (
                 <>
@@ -210,14 +215,14 @@ export const ContactForm: React.FC = () => {
 
       {/* Success Modal */}
       {showSuccessModal && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 animate-in fade-in duration-200">
+        <div role="dialog" aria-modal="true" aria-labelledby="contact-success-title" className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 animate-in fade-in duration-200">
           <div className="bg-white rounded-2xl shadow-2xl max-w-sm w-full p-8 text-center transform scale-100 animate-in zoom-in-95 duration-200 relative">
             
             <div className="w-20 h-20 bg-[#0d9488] rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg shadow-teal-900/20">
               <Check size={40} className="text-white" strokeWidth={3} />
             </div>
             
-            <h3 className="font-serif text-2xl font-bold text-gray-900 mb-3">Message sent successfully!</h3>
+            <h3 id="contact-success-title" className="font-serif text-2xl font-bold text-gray-900 mb-3">Message sent successfully!</h3>
             
             <p className="text-gray-600 mb-8 leading-relaxed">
               Thanks for contacting ARGPS Nutritious Lifestyle.
@@ -225,7 +230,7 @@ export const ContactForm: React.FC = () => {
             
             <button 
               onClick={() => setShowSuccessModal(false)}
-              className="w-full bg-[#0d9488] text-white font-bold py-3.5 rounded-lg hover:bg-primary-800 transition-colors shadow-lg hover:shadow-xl"
+              className="min-h-[52px] w-full bg-[#0d9488] text-white font-bold py-3.5 rounded-lg hover:bg-primary-800 transition-colors shadow-lg hover:shadow-xl"
             >
               OK
             </button>
