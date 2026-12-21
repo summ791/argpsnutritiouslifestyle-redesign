@@ -16,6 +16,10 @@ const CONTACT_CSS = `
 .cin-contact .cin-embed button[type="submit"]:hover{background:#e8c97a!important}
 .cin-contact .cin-embed input,.cin-contact .cin-embed textarea{border-radius:14px}
 .cin-contact .cin-embed input:focus,.cin-contact .cin-embed textarea:focus{border-color:#c9a24b!important;box-shadow:0 0 0 3px rgba(201,162,75,.25)!important}
+.cin-contact .cin-embed input,.cin-contact .cin-embed textarea{font-size:16px;min-height:52px}
+.cin-contact .cin-embed button[type="submit"]{min-height:54px}
+@media(max-width:640px){.cin-contact .cin-embed [class~="p-6"]{padding:20px!important}}
+
 `;
 
 export const Contact: React.FC = () => {
