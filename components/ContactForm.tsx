@@ -215,8 +215,8 @@ export const ContactForm: React.FC = () => {
 
       {/* Success Modal */}
       {showSuccessModal && (
-        <div role="dialog" aria-modal="true" aria-labelledby="contact-success-title" className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 animate-in fade-in duration-200">
-          <div className="bg-white rounded-2xl shadow-2xl max-w-sm w-full p-8 text-center transform scale-100 animate-in zoom-in-95 duration-200 relative">
+        <div role="dialog" aria-modal="true" aria-labelledby="contact-success-title" className="fixed inset-0 z-[100] flex items-center justify-center bg-black/70 p-4">
+          <div className="bg-white rounded-2xl shadow-2xl max-w-sm w-full max-h-[90vh] overflow-y-auto p-8 text-center relative">
             
             <div className="w-20 h-20 bg-[#0d9488] rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg shadow-teal-900/20">
               <Check size={40} className="text-white" strokeWidth={3} />
