@@ -1,83 +1,136 @@
-import React from 'react';
+import React, { useRef } from 'react';
+import { Link } from 'react-router-dom';
 import { Check } from 'lucide-react';
+import {
+  CinematicStyles, PageHero, DriftStrip, FinalCTA, WhatsAppFloat, useCinematic,
+} from '../components/Cinematic';
 
 const PROFILE_URL = 'https://raw.githubusercontent.com/summ791/argpsnutritiouslifestyle/main/rithanya-profile.jpg';
 
+/**
+ * About — cinematic scroll version. All original copy preserved;
+ * scenes: pinned dark opening -> mission statement scrub -> dawn
+ * parallax reveal -> portrait / about me -> approach -> daylight CTA.
+ */
 export const About: React.FC = () => {
+  const rootRef = useRef<HTMLDivElement>(null);
+  useCinematic(rootRef);
+
   return (
-    <div className="bg-white text-gray-800">
-      <section className="mx-auto max-w-7xl px-4 pb-24 pt-16 sm:px-6 md:pb-32 md:pt-24 lg:px-8">
-        <div className="text-center">
-          <h1 className="mx-auto max-w-3xl font-serif text-3xl font-black leading-tight text-primary-900 sm:text-4xl md:text-[42px]">
-            About ARGPS Nutritious
-            <span className="block">Lifestyle</span>
-          </h1>
-          <div className="mx-auto mt-7 h-1.5 w-24 rounded-full bg-primary-500" />
-        </div>
+    <div className="cin" ref={rootRef}>
+      <CinematicStyles />
 
-        <article className="mx-auto mt-14 max-w-6xl rounded-2xl bg-primary-50 px-6 py-9 text-center sm:px-10 md:px-20 md:py-12">
-          <h2 className="font-serif text-2xl font-black text-primary-900">Our Mission</h2>
-          <div className="mx-auto mt-7 max-w-5xl space-y-7 text-[15px] leading-7 text-gray-700 sm:text-base">
-            <p>
-              At ARGPS Nutritious Lifestyle, we are dedicated to help you achieve optimal health
-              through personalized nutrition guidance and practical wellness strategies.
-            </p>
-            <p>
-              Our approach combines scientific research with traditional wisdom to create
-              sustainable, balanced eating habits that nourish both body and mind.
-            </p>
+      <PageHero
+        eyebrow="About · ARGPS Nutritious Lifestyle"
+        lines={[<>About <em>ARGPS</em></>, 'Nutritious', 'Lifestyle.']}
+        lead="Personalized nutrition guidance and practical wellness strategies — from Chennai, delivered 100% online."
+        image={PROFILE_URL}
+        imageAlt="Rithanya Gopinathan, Wellness Consultant"
+        hint="Scroll — meet the mission"
+      />
+
+      {/* Mission: statement scales into focus as you scroll */}
+      <section className="scene forest">
+        <p className="eyebrow revealUp">01 · Our Mission</p>
+        <p className="bigStatement" style={{ marginTop: 28 }}>
+          At ARGPS Nutritious Lifestyle, we are dedicated to help you achieve{' '}
+          <em>optimal health</em> through personalized nutrition guidance and practical
+          wellness strategies.
+        </p>
+        <p className="lead revealUp" style={{ marginTop: 34 }}>
+          Our approach combines scientific research with traditional wisdom to create
+          sustainable, balanced eating habits that nourish both body and mind.
+        </p>
+      </section>
+
+      {/* Dawn reveal: imagery opens from dark into warm natural colour */}
+      <section className="scene dawn">
+        <p className="eyebrow revealUp">02 · Nourish Body &amp; Mind</p>
+        <h2 className="revealUp" style={{ marginTop: 16, maxWidth: '13ch' }}>
+          Balanced eating, <em>built for real life.</em>
+        </h2>
+        <div className="parallaxGrid">
+          <figure className="big">
+            <img data-parallax src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?q=80&w=1800&auto=format&fit=crop" alt="Fresh vegetables and fruits in natural light" loading="lazy" />
+          </figure>
+          <div className="col">
+            <figure>
+              <img data-parallax src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?q=80&w=1200&auto=format&fit=crop" alt="Shared table of wholesome food" loading="lazy" />
+            </figure>
+            <figure>
+              <img data-parallax src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=1200&auto=format&fit=crop" alt="Balanced meal bowl" loading="lazy" />
+            </figure>
           </div>
-        </article>
+        </div>
+      </section>
 
-        <div className="mx-auto mt-28 grid max-w-6xl gap-8 md:grid-cols-2 md:gap-10">
-          <article className="flex min-h-[420px] flex-col rounded-2xl border border-gray-100 bg-white px-8 py-9 shadow-[0_10px_28px_rgba(15,23,42,0.10)] sm:px-10">
-            <h2 className="font-serif text-2xl font-black text-primary-900">About Me</h2>
-            <div className="mt-7 space-y-5 text-[15px] leading-7 text-gray-700">
-              <p>
-                I'm Rithanya Gopinathan, a Wellness Consultant dedicated to help you achieve a
-                healthier, more balanced lifestyle through personalized nutrition.
-              </p>
-              <p>
-                With a holistic approach to wellness, we'll work together to create a nutrition
-                plan that fits your unique needs, preferences, and goals &mdash; all delivered
-                conveniently online.
-              </p>
+      <DriftStrip items={['Personalized', 'Sustainable', 'Balanced', 'Enjoyable', 'Science-backed']} />
+
+      {/* About me: portrait parallax beside the story */}
+      <section className="scene cream">
+        <div className="split">
+          <div className="arch revealUp">
+            <img data-parallax src={PROFILE_URL} alt="Rithanya Gopinathan" loading="lazy" />
+          </div>
+          <div>
+            <p className="eyebrow revealUp">03 · About Me</p>
+            <h2 className="revealUp" style={{ marginTop: 16 }}>
+              Rithanya <em>Gopinathan.</em>
+            </h2>
+            <blockquote className="big revealUp">
+              “I’m Rithanya Gopinathan, a Wellness Consultant dedicated to help you achieve
+              a healthier, more balanced lifestyle through personalized nutrition.”
+            </blockquote>
+            <p className="lead muted revealUp">
+              With a holistic approach to wellness, we’ll work together to create a nutrition
+              plan that fits your unique needs, preferences, and goals — all delivered
+              conveniently online.
+            </p>
+            <div className="pills revealUp">
+              <span>Rithanya Gopinathan</span>
+              <span>Wellness Consultant</span>
+              <span>Chennai, Tamil Nadu</span>
+              <span>100% Online</span>
             </div>
+          </div>
+        </div>
+      </section>
 
-            <div className="mt-auto flex items-center gap-4 pt-10">
-              <img
-                src={PROFILE_URL}
-                alt="Rithanya Gopinathan"
-                className="h-16 w-16 rounded-full border-4 border-primary-50 object-cover"
-              />
-              <div>
-                <h3 className="text-sm font-black text-gray-900">Rithanya Gopinathan</h3>
-                <p className="mt-1 text-xs text-gray-500">Wellness Consultant</p>
-              </div>
-            </div>
-          </article>
-
-          <article className="min-h-[420px] rounded-2xl border border-gray-100 bg-white px-8 py-9 shadow-[0_10px_28px_rgba(15,23,42,0.10)] sm:px-10">
-            <h2 className="font-serif text-2xl font-black text-primary-900">My Approach</h2>
-            <div className="mt-8 space-y-8">
+      {/* My approach */}
+      <section className="scene paper">
+        <div className="split flip">
+          <div>
+            <p className="eyebrow revealUp">04 · My Approach</p>
+            <h2 className="revealUp" style={{ marginTop: 16 }}>
+              Guidance that <em>fits your life.</em>
+            </h2>
+            <ul className="checkList">
               {[
                 ['Personalized nutrition plans', 'tailored to your needs'],
                 ['Sustainable lifestyle changes', 'for long-term health'],
               ].map(([title, detail]) => (
-                <div key={title} className="flex items-start gap-5">
-                  <span className="mt-1 flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-primary-100 text-primary-600">
-                    <Check size={15} strokeWidth={3} />
-                  </span>
+                <li key={title} className="revealUp">
+                  <span className="tick"><Check size={17} strokeWidth={3} /></span>
                   <div>
-                    <h3 className="text-[15px] font-bold text-gray-900">{title}</h3>
-                    <p className="mt-1 text-sm text-gray-500">{detail}</p>
+                    <h3>{title}</h3>
+                    <p>{detail}</p>
                   </div>
-                </div>
+                </li>
               ))}
-            </div>
-          </article>
+            </ul>
+            <Link className="cta revealUp" to="/services">Explore services →</Link>
+          </div>
+          <div className="roundImg revealUp">
+            <img data-parallax src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?q=80&w=1400&auto=format&fit=crop" alt="Colourful home-cooked healthy meal" loading="lazy" />
+          </div>
         </div>
       </section>
+
+      <FinalCTA
+        eyebrow="05 · Begin"
+        title={<>Your journey towards a healthier lifestyle <em>starts here.</em></>}
+      />
+      <WhatsAppFloat />
     </div>
   );
 };
