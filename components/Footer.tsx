@@ -4,7 +4,7 @@ import { Mail, MapPin, Instagram, Facebook, Heart } from 'lucide-react';
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="bg-[#0b1e14] text-white pt-12 md:pt-16 pb-[max(7rem,env(safe-area-inset-bottom))] md:pb-8 border-t border-[#c9a24b]/25">
+    <footer className="bg-[#0b1e14] text-white pt-12 md:pt-16 pb-28 md:pb-8 border-t border-[#c9a24b]/25">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 mb-10 md:mb-12">
           
